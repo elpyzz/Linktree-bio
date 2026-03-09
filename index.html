@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Louis Pereira — Fondateur Aos Renov. J'accompagne les entrepreneurs à créer leur app sans coder."/>
+  <meta property="og:title" content="Louis Pereira"/>
+  <meta property="og:description" content="Fondateur · Builder · Entrepreneur"/>
+  <meta name="theme-color" content="#030507"/>
+  <title>Louis Pereira</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,700;1,300&family=Syne:wght@700;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --black: #030507;
+      --surface: #080d14;
+      --card: #0c1420;
+      --border: rgba(245, 166, 35, 0.15);
+      --amber: #F5A623;
+      --amber-bright: #FFB84A;
+      --amber-dim: rgba(245, 166, 35, 0.08);
+      --text: #E8F0FF;
+      --muted: #4A5D7A;
+      --green: #10B981;
+      --cursor-blink: #F5A623;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #030507;
+      background-image: radial-gradient(ellipse 80% 60% at 50% 30%, rgba(245, 166, 35, 0.03), transparent);
+      color: var(--text);
+      font-family: 'JetBrains Mono', monospace;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      cursor: none;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0,0,0,0.03) 2px,
+        rgba(0,0,0,0.03) 4px
+      );
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @media (hover: none) {
+      body { cursor: default; }
+    }
+
+    .container {
+      max-width: 640px;
+      width: 100%;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ——— Intro lines (typewriter) ——— */
+    .intro-line {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      min-height: 1.4em;
+      margin-bottom: 4px;
+    }
+    .intro-line#line1 { color: var(--muted); }
+    .intro-line#line2 { color: var(--amber); }
+
+    /* ——— Terminal prompt (static, after intro) ——— */
+    .terminal-prompt {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: var(--muted);
+      margin: 24px 0 16px;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    .terminal-prompt.visible { opacity: 1; }
+    .prompt-symbol { color: var(--amber); }
+    .prompt-path { color: var(--text); }
+    .prompt-arrow { color: var(--amber); }
+    .prompt-cmd { color: var(--amber-bright); }
+    .cursor-blink {
+      animation: blink 1s infinite;
+      color: var(--cursor-blink);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* ——— Big name ——— */
+    .big-name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(48px, 12vw, 96px);
+      line-height: 0.9;
+      letter-spacing: -0.04em;
+      color: #fff;
+      margin: 0;
+      padding: 0;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .big-name.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .name-line { display: block; }
+
+    /* ——— Identity badge ——— */
+    .identity-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--amber);
+      background: var(--amber-dim);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 10px 20px;
+      display: inline-block;
+      margin: 20px 0 16px;
+      opacity: 0;
+      transform: translateX(-20px);
+      transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .identity-badge.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* ——— Bio ——— */
+    .bio-text {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin: 0 0 28px;
+      max-width: 480px;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .bio-text.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ——— Separator ——— */
+    .separator-line {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--amber), transparent);
+      width: 0%;
+      transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      margin: 28px 0;
+    }
+    .separator-line.visible { width: 100%; }
+
+    /* ——— Link cards ——— */
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .link-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      text-decoration: none;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .link-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .link-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(245,166,35,0.06), transparent);
+      transform: translateX(-100%);
+      transition: transform 0.5s ease;
+      pointer-events: none;
+    }
+    .link-card:hover::before {
+      transform: translateX(100%);
+    }
+    .link-card:hover {
+      border-color: rgba(245, 166, 35, 0.4);
+      transform: translateY(-3px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4), 0 0 0 1px rgba(245,166,35,0.1);
+    }
+    .link-card.visible:hover {
+      transform: translateY(-3px);
+    }
+
+    .link-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--amber-dim);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+      transition: all 0.25s ease;
+    }
+    .link-card:hover .link-icon {
+      background: rgba(245,166,35,0.15);
+      border-color: rgba(245,166,35,0.4);
+    }
+
+    .link-content { flex: 1; min-width: 0; }
+
+    .link-label {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--text);
+      display: block;
+    }
+
+    .link-sublabel {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .link-arrow {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--amber);
+      font-size: 18px;
+      opacity: 0;
+      transform: translateX(-8px);
+      transition: all 0.25s ease;
+      flex-shrink: 0;
+    }
+    .link-card.link-accent-green .link-arrow { color: var(--green); }
+    .link-card:hover .link-arrow {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* ——— Stats row ——— */
+    .stats-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      margin: 32px 0;
+      padding: 20px 0;
+      border-top: 1px solid rgba(255,255,255,0.04);
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      opacity: 0;
+      transition: opacity 0.6s ease;
+      align-items: start;
+      gap: 0;
+    }
+    .stats-row.visible { opacity: 1; }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      text-align: center;
+      padding: 0 12px;
+      min-width: 0;
+    }
+    .stat-item + .stat-item {
+      border-left: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .stat-number {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(22px, 4vw, 32px);
+      color: var(--amber);
+      display: block;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .stat-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--muted);
+      display: block;
+      margin-top: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      line-height: 1.3;
+      max-width: 100%;
+    }
+
+    /* ——— Footer ——— */
+    .footer-terminal {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.8;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+    .footer-terminal.visible { opacity: 1; }
+
+    @keyframes pulse-green {
+      0%, 100% { opacity: 1; box-shadow: 0 0 6px #10B981; }
+      50% { opacity: 0.5; box-shadow: none; }
+    }
+    .status-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      background: #10B981;
+      border-radius: 50%;
+      margin-right: 6px;
+      vertical-align: middle;
+      animation: pulse-green 2s infinite;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Phase 2 & 3 : lignes typewriter -->
+    <div class="intro-line" id="line1"></div>
+    <div class="intro-line" id="line2"></div>
+
+    <!-- Phase 4+ : contenu principal (affiché après l'intro) -->
+    <div class="terminal-prompt" id="terminal-prompt">
+      <span class="prompt-symbol">~</span>
+      <span class="prompt-path">louispereira</span>
+      <span class="prompt-arrow"> ❯ </span>
+      <span class="prompt-cmd">whoami</span>
+      <span class="cursor-blink">█</span>
+    </div>
+
+    <h1 class="big-name" id="big-name">
+      <span class="name-line">LOUIS</span>
+      <span class="name-line">PEREIRA</span>
+    </h1>
+
+    <div class="identity-badge" id="identity-badge">
+      Fondateur · Builder · Entrepreneur
+    </div>
+
+    <p class="bio-text" id="bio-text">
+      J'ai transformé une idée en un vrai logiciel. Sans diplôme de dev. Sans agence. Juste avec l'IA et l'obsession de construire quelque chose de réel.
+    </p>
+
+    <div class="separator-line" id="separator"></div>
+
+    <nav class="links">
+      <a class="link-card" id="link1" href="https://www.aosrenovbtp.fr/" target="_blank" rel="noopener">
+        <span class="link-icon">🏗️</span>
+        <span class="link-content">
+          <span class="link-label">Aos Renov — Mon Application</span>
+          <span class="link-sublabel">Logiciel de gestion pour artisans indépendants</span>
+        </span>
+        <span class="link-arrow">→</span>
+      </a>
+      <a class="link-card" id="link2" href="https://www.accompagnement-app.fr/" target="_blank" rel="noopener">
+        <span class="link-icon">🚀</span>
+        <span class="link-content">
+          <span class="link-label">Créer ton App sans Coder</span>
+          <span class="link-sublabel">Accompagnement personnalisé — Réserver un appel</span>
+        </span>
+        <span class="link-arrow">→</span>
+      </a>
+      <a class="link-card link-accent-green" id="link3" href="https://www.apporte-un-artisan.fr/" target="_blank" rel="noopener">
+        <span class="link-icon">💰</span>
+        <span class="link-content">
+          <span class="link-label">Programme Parrainage</span>
+          <span class="link-sublabel">Gagne 300€ par artisan parrainé</span>
+        </span>
+        <span class="link-arrow">→</span>
+      </a>
+      <a class="link-card" id="link4" href="https://www.instagram.com/louispereira.exee/" target="_blank" rel="noopener">
+        <span class="link-icon">📱</span>
+        <span class="link-content">
+          <span class="link-label">Me Suivre</span>
+          <span class="link-sublabel">Instagram</span>
+        </span>
+        <span class="link-arrow">→</span>
+      </a>
+    </nav>
+
+    <div class="stats-row" id="stats">
+      <div class="stat-item">
+        <span class="stat-number">+3 000€</span>
+        <span class="stat-label">en formations</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">1 app</span>
+        <span class="stat-label">en production</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">Expert</span>
+        <span class="stat-label">en IA</span>
+      </div>
+    </div>
+
+    <footer class="footer-terminal" id="footer">
+      <div>&gt; session active depuis 2025</div>
+      <div>&gt; localisation : France 🇫🇷</div>
+      <div>&gt; status : <span class="status-dot"></span> EN LIGNE</div>
+    </footer>
+  </div>
+
+  <script>
+    function typeWriter(element, text, speed) {
+      speed = speed || 40;
+      return new Promise(function (resolve) {
+        var i = 0;
+        element.textContent = '';
+        var timer = setInterval(function () {
+          element.textContent += text[i];
+          i++;
+          if (i >= text.length) {
+            clearInterval(timer);
+            resolve();
+          }
+        }, speed);
+      });
+    }
+
+    function sleep(ms) {
+      return new Promise(function (resolve) { return setTimeout(resolve, ms); });
+    }
+
+    function runIntroSequence() {
+      var line1 = document.getElementById('line1');
+      var line2 = document.getElementById('line2');
+      var bigName = document.getElementById('big-name');
+      var identityBadge = document.getElementById('identity-badge');
+      var bioText = document.getElementById('bio-text');
+      var separator = document.getElementById('separator');
+      var terminalPrompt = document.getElementById('terminal-prompt');
+      var links = document.querySelectorAll('.link-card');
+      var stats = document.getElementById('stats');
+      var footer = document.getElementById('footer');
+
+      (function run() {
+        return sleep(400)
+          .then(function () { return typeWriter(line1, '> Initialisation du profil...'); })
+          .then(function () { return sleep(300); })
+          .then(function () { return typeWriter(line2, '> Chargement : Louis Pereira'); })
+          .then(function () { return sleep(500); })
+          .then(function () {
+            bigName.classList.add('visible');
+            terminalPrompt.classList.add('visible');
+            return sleep(400);
+          })
+          .then(function () {
+            identityBadge.classList.add('visible');
+            return sleep(300);
+          })
+          .then(function () {
+            bioText.classList.add('visible');
+            return sleep(350);
+          })
+          .then(function () {
+            separator.classList.add('visible');
+            return sleep(200);
+          })
+          .then(function () {
+            var p = Promise.resolve();
+            for (var i = 0; i < links.length; i++) {
+              (function (idx) {
+                p = p.then(function () {
+                  return sleep(120).then(function () {
+                    links[idx].classList.add('visible');
+                  });
+                });
+              })(i);
+            }
+            return p;
+          })
+          .then(function () { return sleep(200); })
+          .then(function () {
+            stats.classList.add('visible');
+            footer.classList.add('visible');
+          });
+      })();
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      var hasTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+      if (!hasTouch) {
+        var cursor = document.createElement('div');
+        cursor.setAttribute('aria-hidden', 'true');
+        cursor.style.cssText = [
+          'width:8px;height:8px;',
+          'background:#F5A623;',
+          'border-radius:1px;',
+          'position:fixed;',
+          'pointer-events:none;',
+          'z-index:9999;',
+          'transition:transform 0.1s ease, background 0.2s ease;',
+          'box-shadow:0 0 10px rgba(245,166,35,0.8);'
+        ].join('');
+        document.body.appendChild(cursor);
+
+        document.addEventListener('mousemove', function (e) {
+          cursor.style.left = (e.clientX - 4) + 'px';
+          cursor.style.top = (e.clientY - 4) + 'px';
+        });
+
+        document.querySelectorAll('.link-card').forEach(function (card) {
+          card.addEventListener('mouseenter', function () {
+            cursor.style.transform = 'scale(4)';
+            cursor.style.background = 'rgba(245,166,35,0.3)';
+          });
+          card.addEventListener('mouseleave', function () {
+            cursor.style.transform = 'scale(1)';
+            cursor.style.background = '#F5A623';
+          });
+        });
+      }
+
+      runIntroSequence();
+    });
+  </script>
+</body>
+</html>
